@@ -1,0 +1,382 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Template style preview</title>
+
+  <style>
+    /*
+      Shared base styles - identical across every template.
+      Only the content blocks inside .body differ per flow.
+    */
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #e7e5e4;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      color: #1c1917;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrapper {
+      width: 100%;
+      padding: 64px 16px;
+    }
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 4px;
+    }
+    .brand {
+      padding: 40px 48px 0;
+      text-align: center;
+    }
+    .brand-logo {
+      display: block;
+      margin: 0 auto;
+      height: 63px;
+      width: auto;
+    }
+    .divider {
+      width: 32px;
+      height: 1px;
+      background-color: #d6d3d1;
+      margin: 24px auto 0;
+      border: 0;
+    }
+    .body {
+      padding: 32px 48px 40px;
+    }
+    .title {
+      margin: 0 0 20px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: #1c1917;
+      text-align: center;
+    }
+    .text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #57534e;
+      margin: 0 0 16px;
+    }
+    .text-small {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #78716c;
+      margin: 0 0 16px;
+    }
+    .code-box {
+      border: 1px solid #e7e5e4;
+      border-radius: 4px;
+      background-color: #fafaf9;
+      padding: 20px;
+      text-align: center;
+      font-size: 30px;
+      font-weight: 600;
+      letter-spacing: 10px;
+      color: #1c1917;
+      margin: 24px 0 8px;
+    }
+    .code-note {
+      font-size: 12px;
+      color: #a8a29e;
+      text-align: center;
+      margin: 0 0 8px;
+    }
+    .password-box {
+      border: 1px solid #e7e5e4;
+      border-radius: 4px;
+      background-color: #fafaf9;
+      padding: 16px;
+      text-align: center;
+      font-family: 'Consolas', 'Courier New', monospace;
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: #1c1917;
+      margin: 24px 0 8px;
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 13px;
+    }
+    .info-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f5f4;
+      vertical-align: top;
+    }
+    .info-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .info-label {
+      color: #a8a29e;
+      width: 40%;
+      padding-right: 16px;
+    }
+    .info-value {
+      color: #1c1917;
+      font-weight: 500;
+    }
+    .cta {
+      text-align: center;
+      margin: 32px 0 8px;
+    }
+    .cta a {
+      display: inline-block;
+      background-color: #1c1917;
+      color: #fafaf9;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      padding: 13px 40px;
+      border-radius: 3px;
+    }
+    .link-fallback {
+      font-size: 11px;
+      line-height: 1.5;
+      color: #a8a29e;
+      word-break: break-all;
+      margin: 16px 0 0;
+    }
+    .alert {
+      border-left: 2px solid #1c1917;
+      background-color: #fafaf9;
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #57534e;
+      margin: 24px 0;
+    }
+    .footer {
+      padding: 0 48px 40px;
+      text-align: center;
+    }
+    .footer-text {
+      font-size: 11px;
+      line-height: 1.6;
+      color: #a8a29e;
+      margin: 0;
+    }
+    .footer a {
+      color: #78716c;
+      text-decoration: underline;
+    }
+
+    /* Preview page chrome only - not part of the email templates */
+    .preview-label {
+      max-width: 480px;
+      margin: 0 auto 16px;
+      font-size: 11px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: #a8a29e;
+      text-align: center;
+    }
+  </style>
+</head>
+<body style="background-color:#e7e5e4;">
+
+  <!-- ============ VARIATION A: verification code ============ -->
+  <div class="wrapper">
+    <p class="preview-label">A &middot; Code-based (welcome / sign-up verification)</p>
+    <div class="card">
+      <div class="brand">
+        <img class="brand-logo" src="Assets/cerberus-wordmark.png" alt="Cerberus" width="263" height="63" />
+        <hr class="divider" />
+      </div>
+      <div class="body">
+        <p class="title">Welcome to Cerberus</p>
+        <p class="text">
+          Your account has been created. Use the code below to verify your
+          email address and finish setting things up.
+        </p>
+
+        <div class="code-box">482916</div>
+        <p class="code-note">Expires in 15 minutes</p>
+
+        <p class="text-small" style="margin-top: 24px;">
+          If you didn't create this account, you can safely ignore this email.
+        </p>
+
+        <div class="cta">
+          <a href="#">Continue</a>
+        </div>
+      </div>
+      <div class="footer">
+        <p class="footer-text">
+          &copy; 2026 Cerberus SSO &middot; Automated message, please do not reply
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VARIATION B: single CTA (reset link / magic link) ============ -->
+  <div class="wrapper">
+    <p class="preview-label">B &middot; Link-based (password reset / magic link)</p>
+    <div class="card">
+      <div class="brand">
+        <img class="brand-logo" src="Assets/cerberus-wordmark.png" alt="Cerberus" width="263" height="63" />
+        <hr class="divider" />
+      </div>
+      <div class="body">
+        <p class="title">Reset your password</p>
+        <p class="text">
+          We received a request to reset the password for your account.
+          Click the button below to choose a new one.
+        </p>
+
+        <div class="cta">
+          <a href="#">Reset password</a>
+        </div>
+
+        <p class="link-fallback">
+          Button not working? Paste this link into your browser:<br />
+          https://sso.cerberus.dev/reset?token=abc123
+        </p>
+
+        <p class="text-small" style="margin-top: 24px;">
+          This link expires in 30 minutes. If you didn't request a reset,
+          you can ignore this email - your password won't change.
+        </p>
+      </div>
+      <div class="footer">
+        <p class="footer-text">
+          &copy; 2026 Cerberus SSO &middot; Automated message, please do not reply
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VARIATION C: temporary password ============ -->
+  <div class="wrapper">
+    <p class="preview-label">C &middot; Temporary password</p>
+    <div class="card">
+      <div class="brand">
+        <img class="brand-logo" src="Assets/cerberus-wordmark.png" alt="Cerberus" width="263" height="63" />
+        <hr class="divider" />
+      </div>
+      <div class="body">
+        <p class="title">Your temporary password</p>
+        <p class="text">
+          A password reset was requested for your account. Sign in with the
+          temporary password below - you'll be asked to set a new one.
+        </p>
+
+        <div class="password-box">Xk9#mQ2$vL8!</div>
+        <p class="code-note">Valid for a single sign-in</p>
+
+        <div class="cta">
+          <a href="#">Sign in</a>
+        </div>
+
+        <div class="alert">
+          For your security, change this password immediately after signing in
+          and never share it with anyone.
+        </div>
+      </div>
+      <div class="footer">
+        <p class="footer-text">
+          &copy; 2026 Cerberus SSO &middot; Automated message, please do not reply
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VARIATION D: security alert with info table ============ -->
+  <div class="wrapper">
+    <p class="preview-label">D &middot; Alert + details table (new device / lockdown)</p>
+    <div class="card">
+      <div class="brand">
+        <img class="brand-logo" src="Assets/cerberus-wordmark.png" alt="Cerberus" width="263" height="63" />
+        <hr class="divider" />
+      </div>
+      <div class="body">
+        <p class="title">New sign-in detected</p>
+        <p class="text">
+          Your account was just signed into from a device we don't recognize.
+        </p>
+
+        <table class="info-table" role="presentation">
+          <tr>
+            <td class="info-label">Device</td>
+            <td class="info-value">MacBook Pro &middot; macOS</td>
+          </tr>
+          <tr>
+            <td class="info-label">Browser</td>
+            <td class="info-value">Chrome 126</td>
+          </tr>
+          <tr>
+            <td class="info-label">Location</td>
+            <td class="info-value">Bucharest, Romania</td>
+          </tr>
+          <tr>
+            <td class="info-label">IP address</td>
+            <td class="info-value">86.120.44.18</td>
+          </tr>
+          <tr>
+            <td class="info-label">Time</td>
+            <td class="info-value">Mar 30, 2026, 14:22 UTC</td>
+          </tr>
+        </table>
+
+        <div class="alert">
+          If this wasn't you, secure your account right away by resetting your
+          password and reviewing active sessions.
+        </div>
+
+        <div class="cta">
+          <a href="#">Secure my account</a>
+        </div>
+
+        <p class="text-small" style="margin-top: 24px;">
+          If this was you, no action is needed.
+        </p>
+      </div>
+      <div class="footer">
+        <p class="footer-text">
+          &copy; 2026 Cerberus SSO &middot; Automated message, please do not reply
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ VARIATION E: plain confirmation ============ -->
+  <div class="wrapper">
+    <p class="preview-label">E &middot; Confirmation (account deleted / password changed)</p>
+    <div class="card">
+      <div class="brand">
+        <img class="brand-logo" src="Assets/cerberus-wordmark.png" alt="Cerberus" width="263" height="63" />
+        <hr class="divider" />
+      </div>
+      <div class="body">
+        <p class="title">Account deleted</p>
+        <p class="text">
+          Your Cerberus account and all associated data were permanently
+          deleted on March 30, 2026.
+        </p>
+        <p class="text">
+          We're sorry to see you go. If you deleted your account by mistake or
+          believe this was unauthorized, contact us immediately.
+        </p>
+
+        <div class="cta">
+          <a href="#">Contact support</a>
+        </div>
+      </div>
+      <div class="footer">
+        <p class="footer-text">
+          &copy; 2026 Cerberus SSO &middot; Automated message, please do not reply
+        </p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

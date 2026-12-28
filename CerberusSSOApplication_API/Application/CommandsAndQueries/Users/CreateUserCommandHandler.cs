@@ -48,7 +48,7 @@ public sealed class CreateUserCommandHandler : ICommandHandler<CreateUserCommand
 
         await _unitOfWork.SaveChangesAsync(cancellationToken);
 
-        await _emailService.SendWelcomeEmailAsync(user.Email, user.Email, cancellationToken);
+        await _emailService.SendWelcomeEmailAsync(user.Email, cancellationToken);
 
         return Result.Success();
     }

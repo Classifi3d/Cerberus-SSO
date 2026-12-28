@@ -1,0 +1,140 @@
+﻿<!doctype html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <title>Verify your email address</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background-color: #e7e5e4;
+        font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+        color: #1c1917;
+        -webkit-font-smoothing: antialiased;
+      }
+      .wrapper {
+        width: 100%;
+        padding: 64px 16px;
+      }
+      .card {
+        max-width: 480px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border: 1px solid #e7e5e4;
+        border-radius: 4px;
+      }
+      .brand {
+        padding: 40px 48px 0;
+        text-align: center;
+      }
+      .brand-logo {
+        display: block;
+        margin: 0 auto;
+        height: 63px;
+        width: auto;
+      }
+      .divider {
+        width: 32px;
+        height: 1px;
+        background-color: #d6d3d1;
+        margin: 24px auto 0;
+        border: 0;
+      }
+      .body {
+        padding: 32px 48px 40px;
+      }
+      .title {
+        margin: 0 0 20px;
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: -0.2px;
+        color: #1c1917;
+        text-align: center;
+      }
+      .text {
+        font-size: 14px;
+        line-height: 1.7;
+        color: #57534e;
+        margin: 0 0 16px;
+      }
+      .text-small {
+        font-size: 13px;
+        line-height: 1.6;
+        color: #78716c;
+        margin: 0 0 16px;
+      }
+      .code-box {
+        border: 1px solid #e7e5e4;
+        border-radius: 4px;
+        background-color: #fafaf9;
+        padding: 20px;
+        text-align: center;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 10px;
+        color: #1c1917;
+        margin: 24px 0 8px;
+      }
+      .code-note {
+        font-size: 12px;
+        color: #a8a29e;
+        text-align: center;
+        margin: 0 0 8px;
+      }
+      .footer {
+        padding: 0 48px 40px;
+        text-align: center;
+      }
+      .footer-text {
+        font-size: 11px;
+        line-height: 1.6;
+        color: #a8a29e;
+        margin: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrapper">
+      <div class="card">
+        <div class="brand">
+          <img
+            class="brand-logo"
+            src="cid:cerberus-wordmark"
+            alt="Cerberus"
+            width="263"
+            height="63"
+          />
+          <hr class="divider" />
+        </div>
+
+        <div class="body">
+          <p class="title">Verify your email address</p>
+          <p class="text">
+            Thanks for signing up. Enter the code below to confirm that
+            {{Email}} belongs to you and activate your account.
+          </p>
+
+          <div class="code-box">{{VerificationCode}}</div>
+          <p class="code-note">
+            This code expires in {{CodeExpiryMinutes}} minutes
+          </p>
+
+          <p class="text-small" style="margin-top: 24px">
+            Never share this code with anyone - Cerberus will never ask for it.
+            If you didn't sign up, you can safely ignore this email.
+          </p>
+        </div>
+
+        <div class="footer">
+          <p class="footer-text">
+            &copy; {{Year}} Cerberus SSO &middot; Automated message, please do
+            not reply
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

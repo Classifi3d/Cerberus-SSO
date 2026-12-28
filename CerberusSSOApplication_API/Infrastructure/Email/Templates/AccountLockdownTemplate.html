@@ -1,0 +1,189 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+  <title>Your account has been temporarily locked</title>
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #e7e5e4;
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      color: #1c1917;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrapper {
+      width: 100%;
+      padding: 64px 16px;
+    }
+    .card {
+      max-width: 480px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      border: 1px solid #e7e5e4;
+      border-radius: 4px;
+    }
+    .brand {
+      padding: 40px 48px 0;
+      text-align: center;
+    }
+    .brand-logo {
+      display: block;
+      margin: 0 auto;
+      height: 63px;
+      width: auto;
+    }
+    .divider {
+      width: 32px;
+      height: 1px;
+      background-color: #d6d3d1;
+      margin: 24px auto 0;
+      border: 0;
+    }
+    .body {
+      padding: 32px 48px 40px;
+    }
+    .title {
+      margin: 0 0 20px;
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: -0.2px;
+      color: #1c1917;
+      text-align: center;
+    }
+    .text {
+      font-size: 14px;
+      line-height: 1.7;
+      color: #57534e;
+      margin: 0 0 16px;
+    }
+    .text-small {
+      font-size: 13px;
+      line-height: 1.6;
+      color: #78716c;
+      margin: 0 0 16px;
+    }
+    .info-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 24px 0;
+      font-size: 13px;
+    }
+    .info-table td {
+      padding: 10px 0;
+      border-bottom: 1px solid #f5f5f4;
+      vertical-align: top;
+    }
+    .info-table tr:last-child td {
+      border-bottom: 0;
+    }
+    .info-label {
+      color: #a8a29e;
+      width: 40%;
+      padding-right: 16px;
+    }
+    .info-value {
+      color: #1c1917;
+      font-weight: 500;
+    }
+    .alert {
+      border-left: 2px solid #1c1917;
+      background-color: #fafaf9;
+      padding: 12px 16px;
+      font-size: 13px;
+      line-height: 1.6;
+      color: #57534e;
+      margin: 0 0 8px;
+    }
+    .cta {
+      text-align: center;
+      margin: 32px 0 8px;
+    }
+    .cta a {
+      display: inline-block;
+      background-color: #1c1917;
+      color: #fafaf9;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.4px;
+      padding: 13px 40px;
+      border-radius: 3px;
+    }
+    .footer {
+      padding: 0 48px 40px;
+      text-align: center;
+    }
+    .footer-text {
+      font-size: 11px;
+      line-height: 1.6;
+      color: #a8a29e;
+      margin: 0;
+    }
+    .footer a {
+      color: #78716c;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper">
+    <div class="card">
+
+      <div class="brand">
+        <img class="brand-logo" src="cid:cerberus-wordmark" alt="Cerberus" width="263" height="63" />
+        <hr class="divider" />
+      </div>
+
+      <div class="body">
+        <p class="title">Account temporarily locked</p>
+        <p class="text">
+          We've temporarily locked your Cerberus account after detecting
+          multiple failed sign-in attempts. This is a precaution to protect
+          your data.
+        </p>
+
+        <table class="info-table" role="presentation">
+          <tr>
+            <td class="info-label">Failed attempts</td>
+            <td class="info-value">{{FailedAttempts}}</td>
+          </tr>
+          <tr>
+            <td class="info-label">Lock duration</td>
+            <td class="info-value">{{LockDurationMinutes}} minutes</td>
+          </tr>
+          <tr>
+            <td class="info-label">Unlocks at</td>
+            <td class="info-value">{{UnlockTime}}</td>
+          </tr>
+        </table>
+
+        <div class="alert">
+          If these attempts weren't yours, someone may be trying to access
+          your account. Reset your password as soon as the lock lifts.
+        </div>
+
+        <div class="cta">
+          <a href="{{UnlockUrl}}">Unlock my account</a>
+        </div>
+
+        <p class="text-small" style="margin-top: 24px;">
+          The lock will also expire automatically. If you need help, contact
+          our support team.
+        </p>
+      </div>
+
+      <div class="footer">
+        <p class="footer-text">
+          &copy; {{Year}} Cerberus SSO &middot; Automated message, please do not reply<br />
+          Need help? <a href="{{SupportUrl}}">Contact support</a>
+        </p>
+      </div>
+
+    </div>
+  </div>
+</body>
+</html>

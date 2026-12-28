@@ -35,6 +35,11 @@
 
   <ItemGroup>
     <EmbeddedResource Include="Email\Templates\*.html" />
+    <EmbeddedResource Include="Email\Templates\Assets\*.png" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="Persistence\Migrations\" />
   </ItemGroup>
 
 </Project>

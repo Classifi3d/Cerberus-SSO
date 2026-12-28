@@ -5,11 +5,15 @@ using MailKit.Security;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using MimeKit;
+using System.Reflection;
 
 namespace Infrastructure.Email;
 
 public class EmailSender : IEmailSender
 {
+    private const string WordmarkResourceName = "Infrastructure.Email.Templates.Assets.cerberus-wordmark.png";
+    private const string WordmarkContentId = "cerberus-wordmark";
+
     private readonly SmtpOptions _options;
     private readonly ILogger<EmailSender> _logger;
 
@@ -27,11 +31,16 @@ public class EmailSender : IEmailSender
         var message = new MimeMessage();
         message.From.Add(from);
         message.To.Add(to);
-        message.Subject = emailEvent.TemplateName;
-        message.Body = new BodyBuilder
+        message.Subject = emailEvent.Subject;
+
+        var bodyBuilder = new BodyBuilder
         {
             HtmlBody = EmailTemplateRenderer.Render(emailEvent.TemplateName, emailEvent.TemplatePayload)
-        }.ToMessageBody();
+        };
+
+        AttachWordmark(bodyBuilder);
+
+        message.Body = bodyBuilder.ToMessageBody();
 
 
         using var client = new SmtpClient();
@@ -39,7 +48,7 @@ public class EmailSender : IEmailSender
         await client.ConnectAsync(
             _options.Server,
             _options.Port,
-            SecureSocketOptions.StartTlsWhenAvailable,
+            SecureSocketOptions.StartTls,
             cancellationToken);
 
         if (!string.IsNullOrEmpty(_options.Username))
@@ -51,5 +60,19 @@ public class EmailSender : IEmailSender
         await client.SendAsync(FormatOptions.Default, request, cancellationToken);
         await client.DisconnectAsync(true, cancellationToken);
 
+    }
+
+    private static void AttachWordmark(BodyBuilder bodyBuilder)
+    {
+        var assembly = Assembly.GetExecutingAssembly();
+        using var stream = assembly.GetManifestResourceStream(WordmarkResourceName);
+
+        if (stream is null)
+        {
+            throw new InvalidOperationException($"Embedded wordmark image '{WordmarkResourceName}' not found.");
+        }
+
+        var wordmark = bodyBuilder.LinkedResources.Add("cerberus-wordmark.png", stream);
+        wordmark.ContentId = WordmarkContentId;
     }
 }

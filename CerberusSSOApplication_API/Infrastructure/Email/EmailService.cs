@@ -12,17 +12,35 @@ public class EmailService : IEmailService
         _producer = producer;
     }
 
-    public Task SendWelcomeEmailAsync(string toEmail, string toName, CancellationToken cancellationToken)
+    public Task SendSignUpVerificationEmailAsync(string toEmail, string verificationCode, TimeSpan expiresIn, CancellationToken cancellationToken)
     {
         var emailEvent = new EmailMessageEvent
         {
             RecipientEmail = toEmail,
-            RecipientName = toName,
-            TemplateName = "WelcomeTemplate",
+            RecipientName = toEmail,
+            Subject = "Verify your email address",
+            TemplateName = "ValidateSignUpTemplate",
             TemplatePayload = new Dictionary<string, string>
             {
-                ["Name"] = toName,
+                ["Email"] = toEmail,
+                ["VerificationCode"] = verificationCode,
+                ["CodeExpiryMinutes"] = ((int)expiresIn.TotalMinutes).ToString(),
+                ["Year"] = DateTime.UtcNow.Year.ToString()
             }
+        };
+
+        return _producer.QueueEmailEventAsync(emailEvent, cancellationToken);
+    }
+
+    public Task SendWelcomeEmailAsync(string toEmail, CancellationToken cancellationToken)
+    {
+        var emailEvent = new EmailMessageEvent
+        {
+            RecipientEmail = toEmail,
+            RecipientName = toEmail,
+            Subject = "Welcome to Cerberus",
+            TemplateName = "WelcomeTemplate",
+            TemplatePayload = new Dictionary<string, string>()
         };
 
         return _producer.QueueEmailEventAsync(emailEvent, cancellationToken);
