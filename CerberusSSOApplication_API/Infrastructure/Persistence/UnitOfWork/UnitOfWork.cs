@@ -1,7 +1,7 @@
-using System.Linq;
 using Application.Abstraction;
 using Infrastructure.Outbox;
 using Infrastructure.Persistence.Repository;
+using MessagePack;
 using Microsoft.EntityFrameworkCore;
 
 namespace Infrastructure.Persistence.UnitOfWork;
@@ -91,7 +91,7 @@ public sealed class UnitOfWork<TContext> : IUnitOfWork, IDisposable
             var message = new OutboxMessage
             {
                 Type = outboxEvent.GetType().Name,
-                Payload = MessagePack.MessagePackSerializer.Serialize(outboxEvent, null, cancellationToken)
+                Payload = MessagePackSerializer.Serialize(outboxEvent, new(MessagePackFormatterFactory.Default.WithContractless()))
             };
 
             _dbContext.Set<OutboxMessage>().Add(message);

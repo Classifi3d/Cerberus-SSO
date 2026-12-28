@@ -3,7 +3,6 @@ using Domain.Entities.User;
 using Infrastructure.Kafka;
 using Infrastructure.Outbox;
 using Infrastructure.Projections;
-using MessagePack;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.Hosting;
 
@@ -13,10 +12,6 @@ public static class MessagingExtension
 {
     public static IServiceCollection AddMessagingServices(this IServiceCollection services)
     {
-        // Serializer
-        MessagePackSerializer.DefaultOptions = MessagePackSerializerOptions.Standard
-            .WithResolver(MessagePack.Resolvers.ContractlessStandardResolver.Instance);
-
         // Sender 
         services.AddSingleton<KafkaOutboxEventProducer>();
         services.AddSingleton<OutboxProcessorService>();

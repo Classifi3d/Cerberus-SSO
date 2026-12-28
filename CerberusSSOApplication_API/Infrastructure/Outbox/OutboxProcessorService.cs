@@ -42,9 +42,16 @@ public class OutboxProcessorService : BackgroundService
         _logger.LogInformation("Outbox processor started with frequency " +
             "{FrequencySeconds}s", OUTBOX_PROCESSOR_FREQUENCY);
 
-        while (await timer.WaitForNextTickAsync(cancellationToken))
+        try
         {
-            await ProcessPendingMessagesAsync(cancellationToken);
+            while (await timer.WaitForNextTickAsync(cancellationToken))
+            {
+                await ProcessPendingMessagesAsync(cancellationToken);
+            }
+        }
+        catch (OperationCanceledException) when (cancellationToken.IsCancellationRequested)
+        {
+            // Expected when the host requests shutdown.
         }
     }
 

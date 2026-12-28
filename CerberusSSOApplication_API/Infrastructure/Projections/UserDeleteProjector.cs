@@ -20,15 +20,10 @@ public class UserDeleteProjector : IEventProjector
 
     public async Task ProjectAsync(byte[] payload, CancellationToken cancellationToken)
     {
-        var userEvent = MessagePackSerializer.Deserialize<UserDeleteEvent>(payload, null, cancellationToken);
+        var userEvent = MessagePackSerializer.Deserialize<UserDeleteEvent>(payload, new(MessagePackFormatterFactory.Default.WithContractless()));
         if (userEvent == null) return;
 
         var readModel = _mapper.ToReadModel(userEvent);
-        //var readModel = new UserReadModel
-        //{
-        //    Id = userEvent.Id.ToString(),
-        //    ConcurrencyIndex = userEvent.ConcurrencyIndex
-        //};
 
         await _repository.DeleteIfMatchingConcurrencyAsync(readModel, cancellationToken);
     }

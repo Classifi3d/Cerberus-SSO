@@ -20,7 +20,7 @@ public class UserUpsertProjector : IEventProjector
 
     public async Task ProjectAsync(byte[] payload, CancellationToken cancellationToken)
     {
-        var userEvent = MessagePackSerializer.Deserialize<UserUpsertEvent>(payload, null, cancellationToken);
+        var userEvent = MessagePackSerializer.Deserialize<UserUpsertEvent>(payload, new(MessagePackFormatterFactory.Default.WithContractless()));
         if (userEvent == null) return;
 
         var readModel = _mapper.ToReadModel(userEvent);
