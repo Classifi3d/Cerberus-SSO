@@ -1,73 +1,73 @@
 using Application.Abstraction.CQRS;
 using CSharpFunctionalExtensions;
+using FluentValidation;
 using Microsoft.Extensions.DependencyInjection;
-using System.Reflection;
 
 namespace Application.Abstraction;
 
 public class Mediator : IMediator
 {
     private readonly IServiceProvider _serviceProvider;
-    private readonly Dictionary<Type, Type> _commandHandlers = new();
-    private readonly Dictionary<Type, Type> _commandWithResultHandlers = new();
-    private readonly Dictionary<Type, Type> _queryHandlers = new();
-
-    public Mediator(Assembly assembly, IServiceProvider serviceProvider)
+    public Mediator(IServiceProvider serviceProvider)
     {
         _serviceProvider = serviceProvider;
+    }
 
-        var types = assembly.GetTypes()
-            .Where(t => !t.IsAbstract && !t.IsInterface);
+    public async Task<Result> Send<TCommand>(TCommand command, CancellationToken cancellationToken) where TCommand : ICommand
+    {
+        ArgumentNullException.ThrowIfNull(command);
 
-        foreach (var type in types)
+        var validationResult = await ValidateAsync(command, cancellationToken);
+        if (validationResult.IsFailure)
         {
-            foreach (var i in type.GetInterfaces())
-            {
-                if (i.IsGenericType)
-                {
-                    var definition = i.GetGenericTypeDefinition();
-                    var args = i.GetGenericArguments();
-
-                    if (definition == typeof(ICommandHandler<>))
-                        _commandHandlers[args[0]] = type;
-
-                    else if (definition == typeof(ICommandHandler<,>))
-                        _commandWithResultHandlers[args[0]] = type;
-
-                    else if (definition == typeof(IQueryHandler<,>))
-                        _queryHandlers[args[0]] = type;
-                }
-            }
+            return validationResult;
         }
+
+        var handler = _serviceProvider.GetRequiredService<ICommandHandler<TCommand>>();
+        return await handler.Handle(command, cancellationToken);
     }
 
-    public async Task<Result> Send<TCommand>(TCommand command, CancellationToken cancellationToken)
-        where TCommand : ICommand
+    public async Task<Result<TResult>> Send<TCommand, TResult>(TCommand command, CancellationToken cancellationToken) where TCommand : ICommand<TResult>
     {
-        if (!_commandHandlers.TryGetValue(typeof(TCommand), out var handlerType))
-            throw new InvalidOperationException($"No handler found for {typeof(TCommand).Name}");
+        ArgumentNullException.ThrowIfNull(command);
 
-        var handler = _serviceProvider.GetRequiredService(handlerType);
-        return await ((ICommandHandler<TCommand>)handler).Handle(command, cancellationToken);
+        var validationResult = await ValidateAsync(command, cancellationToken);
+        if (validationResult.IsFailure)
+        {
+            return Result.Failure<TResult>(validationResult.Error);
+        }
+
+        var handler = _serviceProvider.GetRequiredService<ICommandHandler<TCommand, TResult>>();
+        return await handler.Handle(command, cancellationToken);
     }
 
-    public async Task<Result<TResult>> Send<TCommand, TResult>(TCommand command, CancellationToken cancellationToken)
-        where TCommand : ICommand<TResult>
+    public async Task<Result<TResult>> Query<TQuery, TResult>(TQuery query, CancellationToken cancellationToken) where TQuery : IQuery<TResult>
     {
-        if (!_commandWithResultHandlers.TryGetValue(typeof(TCommand), out var handlerType))
-            throw new InvalidOperationException($"No handler found for {typeof(TCommand).Name}");
+        ArgumentNullException.ThrowIfNull(query);
 
-        var handler = _serviceProvider.GetRequiredService(handlerType);
-        return await ((ICommandHandler<TCommand, TResult>)handler).Handle(command, cancellationToken);
+        var validationResult = await ValidateAsync(query, cancellationToken);
+        if (validationResult.IsFailure)
+        {
+            return Result.Failure<TResult>(validationResult.Error);
+        }
+
+        var handler = _serviceProvider.GetRequiredService<IQueryHandler<TQuery, TResult>>();
+        return await handler.Handle(query, cancellationToken);
     }
 
-    public async Task<Result<TResult>> Query<TQuery, TResult>(TQuery query, CancellationToken cancellationToken)
-        where TQuery : IQuery<TResult>
+    private async Task<Result> ValidateAsync<TRequest>(TRequest request, CancellationToken cancellationToken)
     {
-        if (!_queryHandlers.TryGetValue(typeof(TQuery), out var handlerType))
-            throw new InvalidOperationException($"No handler found for {typeof(TQuery).Name}");
+        var validationResults = await Task.WhenAll(
+            _serviceProvider
+                .GetServices<IValidator<TRequest>>()
+                .Select(validator => validator.ValidateAsync(request, cancellationToken)));
 
-        var handler = _serviceProvider.GetRequiredService(handlerType);
-        return await ((IQueryHandler<TQuery, TResult>)handler).Handle(query, cancellationToken);
+        var errors = validationResults
+            .SelectMany(result => result.Errors)
+            .ToArray();
+
+        return errors.Length > 0
+            ? Result.Failure(string.Join("; ", errors.Select(error => error.ErrorMessage)))
+            : Result.Success();
     }
 }

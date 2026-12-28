@@ -106,7 +106,9 @@ builder.Services.AddCustomRateLimiters();
 builder.Services.AddExceptionHandlers();
 
 
-builder.Services.AddApplicationServices();
+builder.Services.AddCQRSServices();
+builder.Services.AddMappingServices();
+
 builder.Services.AddMessagingServices();
 builder.Services.AddEmailMessagingServices(builder.Configuration);
 builder.Services.AddSecurityServices();
