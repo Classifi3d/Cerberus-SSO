@@ -108,7 +108,6 @@ public sealed class ExchangeTokenCommandHandler : ICommandHandler<ExchangeTokenC
         var accessToken = _tokenService.GenerateAccessToken(
             userId,
             req.ClientId,
-            user?.Username,
             user?.Email);
         var refreshToken = _tokenService.GenerateRefreshToken();
 

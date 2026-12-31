@@ -49,7 +49,6 @@ public class UserController : Controller
     [AllowAnonymous]
     [HttpPost]
     [Route("sign-up")]
-    //[EnableRateLimiting("registerLimiter")]
     public async Task<IActionResult> CreateUserAsync([FromBody] UserDTO userDto, CancellationToken cancellationToken)
     {
         if (userDto is null)
@@ -66,6 +65,40 @@ public class UserController : Controller
 
         return Ok();
 
+    }
+
+    [AllowAnonymous]
+    [HttpPost]
+    [Route("sign-up/register")]
+    //[EnableRateLimiting("registerLimiter")]
+    public async Task<IActionResult> InitiateUserSignUpAsync([FromBody] InitiateSignUpRequestDTO signUpRequestDto, CancellationToken cancellationToken)
+    {
+
+        var command = new InitiateSignUpCommand(signUpRequestDto);
+        var result = await _mediator.Send<InitiateSignUpCommand, InitiateSignUpResponseDTO>(command, cancellationToken);
+
+        if (result.IsFailure)
+        {
+            return BadRequest(new { error = result.Error });
+        }
+
+        return Ok(result.Value);
+    }
+
+    [AllowAnonymous]
+    [HttpPost]
+    [Route("sign-up/verify")]
+    public async Task<IActionResult> VerifyUserSignUpAsync([FromBody] VerifySignUpRequestDTO verifySignUpRequestDto, CancellationToken cancellationToken)
+    {
+        var command = new VerifySignUpCommand(verifySignUpRequestDto);
+        var result = await _mediator.Send<VerifySignUpCommand, VerifySignUpResponseDTO>(command, cancellationToken);
+
+        if (result.IsFailure)
+        {
+            return BadRequest(new { error = result.Error });
+        }
+
+        return Ok(result.Value);
     }
 
     [AllowAnonymous]

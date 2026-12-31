@@ -1,10 +1,10 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en" xmlns="http://www.w3.org/1999/xhtml">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <title>Verify your email address</title>
+    <title>{{VerificationCode}} is your Cerberus verification code</title>
 
     <style>
       body {
@@ -111,20 +111,24 @@
         </div>
 
         <div class="body">
-          <p class="title">Verify your email address</p>
+          <p class="title">{{VerificationCode}} is your verification code</p>
           <p class="text">
-            Thanks for signing up. Enter the code below to confirm that
+            Thanks for signing up. Enter this code to confirm that
             {{Email}} belongs to you and activate your account.
           </p>
 
-          <div class="code-box">{{VerificationCode}}</div>
+          <p class="code-box">{{VerificationCode}}</p>
           <p class="code-note">
             This code expires in {{CodeExpiryMinutes}} minutes
           </p>
 
           <p class="text-small" style="margin-top: 24px">
             Never share this code with anyone - Cerberus will never ask for it.
-            If you didn't sign up, you can safely ignore this email.
+          </p>
+          <p class="text-small">
+            Didn't request this? Someone may have entered your email address by
+            mistake. You can ignore this message - no account will be created
+            without this code.
           </p>
         </div>
 

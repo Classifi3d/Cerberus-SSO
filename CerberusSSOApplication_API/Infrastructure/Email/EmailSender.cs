@@ -38,6 +38,11 @@ public class EmailSender : IEmailSender
             HtmlBody = EmailTemplateRenderer.Render(emailEvent.TemplateName, emailEvent.TemplatePayload)
         };
 
+        if (!string.IsNullOrWhiteSpace(emailEvent.PlainTextBody))
+        {
+            bodyBuilder.TextBody = emailEvent.PlainTextBody;
+        }
+
         AttachWordmark(bodyBuilder);
 
         message.Body = bodyBuilder.ToMessageBody();

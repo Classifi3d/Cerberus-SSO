@@ -37,7 +37,7 @@ public sealed class UpdateUserCommandHandler : ICommandHandler<UpdateUserCommand
         }
 
         //user.Email = request.User.Email;
-        user.Username = request.User.Username;
+        //user.Username = request.User.Username;
         if (userDto.Password is not null)
         {
             user.Password = _securityService.HashPassword(userDto.Password);

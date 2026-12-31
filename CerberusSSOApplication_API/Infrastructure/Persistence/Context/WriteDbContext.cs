@@ -11,8 +11,9 @@ public class WriteDbContext : DbContext
     public WriteDbContext(DbContextOptions<WriteDbContext> options) : base(options) { }
 
     public DbSet<OutboxMessage> OutboxMessages => Set<OutboxMessage>();
-    public DbSet<User> Users { get; set; }
     public DbSet<Client> Clients { get; set; }
+    public DbSet<User> Users { get; set; }
+    public DbSet<PendingUser> PendingUsers { get; set; }
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
 

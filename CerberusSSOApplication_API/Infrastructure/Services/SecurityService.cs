@@ -68,12 +68,12 @@ public class SecurityService : ISecurityService
     }
 
 
-    public bool CheckTotp(string MfaKey, string TotpCode)
+    public bool CheckMfaTotp(string MfaKey, string TotpCode)
     {
         _logger.LogDebug("Entered TOTP: {TotpCode} with {MfaKey}", TotpCode, MfaKey);
 
         // Decode Base32 secret key
-        byte[] secretKeyBytes = Google.Authenticator.Base32Encoding.ToBytes(MfaKey);
+        var secretKeyBytes = Google.Authenticator.Base32Encoding.ToBytes(MfaKey);
 
         // Create TOTP instance with a 30-second time step (Google Authenticator standard)
         var totp = new Totp(secretKeyBytes, step: 30);
@@ -82,7 +82,7 @@ public class SecurityService : ISecurityService
         var expectedTotp = totp.ComputeTotp();
         _logger.LogDebug("Expected TOTP: {ExpectedTotp}", expectedTotp);
 
-        bool isValid = totp.VerifyTotp(TotpCode, out _, VerificationWindow.RfcSpecifiedNetworkDelay);
+        var isValid = totp.VerifyTotp(TotpCode, out _, VerificationWindow.RfcSpecifiedNetworkDelay);
         return isValid;
     }
 
@@ -90,17 +90,29 @@ public class SecurityService : ISecurityService
     public string HashPassword(string plainPassword)
     {
         // Generate salt
-        byte[] salt = new byte[16];
-        new SecureRandom().NextBytes(salt);
+        var saltBytes = new byte[16];
+        new SecureRandom().NextBytes(saltBytes);
 
-        int costFactor = 12;
-        return OpenBsdBCrypt.Generate(plainPassword.ToCharArray(), salt, costFactor);
+        var costFactor = 12;
+        return OpenBsdBCrypt.Generate(plainPassword.ToCharArray(), saltBytes, costFactor);
     }
 
     public bool CheckPassword(string plainPassword, string hashedPassword)
     {
         return OpenBsdBCrypt.CheckPassword(hashedPassword, plainPassword.ToCharArray());
     }
+
+    public (string verificationCode, string hashedVerificationCode) GenerateVerificationCode()
+    {
+        var randomNumber = new SecureRandom().Next(1_000_000);
+        var verificationCode = randomNumber.ToString("D6");
+
+        return (verificationCode, HashSecret(verificationCode));
+    }
+
+    public bool CheckVerificationCode(string verificationCode, string hashedVerificationCode)
+        => CheckSecret(verificationCode, hashedVerificationCode);
+
 
     public string HashSecret(string plainSecret)
     {
@@ -116,4 +128,17 @@ public class SecurityService : ISecurityService
         string hashed = Convert.ToHexString(inputHash);
         return hashedSecret.Equals(hashed);
     }
+
+    //public (string verificationToken, string hashedVerificationToken) GenerateVerificationToken()
+    //{
+    //    var tokenBytes = new byte[32];
+    //    new SecureRandom().NextBytes(tokenBytes);
+
+    //    var token = Base64UrlEncoder.Encode(tokenBytes);
+
+    //    return (token, HashSecret(token));
+    //}
+
+    //public bool CheckVerificationToken(string verificationToken, string hashedVerificationToken)
+    //    => CheckSecret(verificationToken, hashedVerificationToken);
 }

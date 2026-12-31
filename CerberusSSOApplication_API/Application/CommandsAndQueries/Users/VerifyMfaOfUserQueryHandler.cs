@@ -50,7 +50,7 @@ public sealed class VerifyMfaOfUserQueryHandler : IQueryHandler<VerifyMfaOfUserQ
         }
 
 
-        bool isTotpValid = _securityService.CheckTotp(user.MfaSecretKey!, verification.Code);
+        bool isTotpValid = _securityService.CheckMfaTotp(user.MfaSecretKey!, verification.Code);
 
 
         if (!isTotpValid)
